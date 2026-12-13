@@ -1,0 +1,11 @@
+# Media (not licensed for redistribution)
+*.mp4
+*.mov
+*.webm
+
+# Local tooling
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db
+node_modules/

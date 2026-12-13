@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ثقل</title>
+<meta name="theme-color" content="#000000">
+<meta name="description" content="ثقل — خطط تمارين وتسجيل أوزان للمبتدئين">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#000;--card:#1a1c20;--card2:#272a30;--line:#30343b;--text:#f5f6f8;--mute:#a0a6b0;--blue:#2f7bff;--blue2:#6ba5ff;--gold:#ffc53d;--ok:#3dd68c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.55 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;text-align:start}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+#app{max-width:480px;margin:auto;padding:20px 16px 130px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+h1{font-size:28px;line-height:1.3;margin:0}h2{font-size:17px;margin:22px 0 10px}p{margin:0}
+.mute{color:var(--mute);font-size:13px}.blue{color:var(--blue2)}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:12px;width:100%}.grow{flex:1;min-width:0}
+.btn{display:block;width:100%;min-height:50px;background:var(--blue);color:#000;font-weight:700;border-radius:12px;text-align:center;padding:10px}
+.btn.ghost{background:var(--card2);color:var(--text)}
+.yt{text-decoration:none;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px}.yt span{color:#ff4d4d}
+.ic{min-width:44px;height:44px;border-radius:12px;background:var(--card2);display:grid;place-items:center}
+.ic svg,nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.week small{display:block;color:var(--mute);font-size:11px}
+.week b{display:grid;place-items:center;width:34px;height:34px;margin:4px auto;border-radius:50%;font-weight:500}
+.week .now b{background:var(--blue);color:#000;font-weight:700}
+.week i{display:block;width:6px;height:6px;border-radius:50%;margin:auto;background:transparent}
+.week .plan i{background:#69707c}.week .done i{background:var(--ok)}
+.big{font-size:32px;font-weight:700;line-height:1.3}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats b{display:block;font-size:21px}
+.seg{display:flex;background:var(--card);border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;text-align:center;min-height:44px;border-radius:9px;font-size:13px;color:var(--mute)}
+.seg .on{background:var(--card2);color:var(--text);font-weight:600}
+.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips button{white-space:nowrap;background:var(--card);border-radius:22px;padding:0 16px;min-height:44px}
+.chips .on{background:var(--blue);color:#000;font-weight:600}
+.search{width:100%;height:48px;border-radius:12px;background:var(--card);border:1px solid var(--line);padding:0 14px;margin-bottom:10px}
+.thumb{width:68px;height:60px;border-radius:10px;background:#0c0e11;flex:none}
+.demo{width:100%;height:230px;background:#0c0e11;border-radius:14px;display:block}
+.set{display:grid;grid-template-columns:24px 1fr 72px 72px 46px;gap:8px;align-items:center;margin-top:8px;text-align:center}
+.set input{width:100%;height:46px;text-align:center;border:0;border-radius:10px;background:var(--card2);font-weight:600;font-size:16px}
+.chk{height:46px;border-radius:10px;background:var(--card2);text-align:center;color:var(--mute)}
+.set.done .chk{background:var(--ok);color:#000}
+.bar{height:7px;border-radius:5px;background:var(--card2);overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+nav{position:fixed;z-index:3;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,420px);display:flex;align-items:center;background:#111317;border:1px solid var(--line);border-radius:20px;padding:6px}
+nav button{flex:1;display:grid;justify-items:center;font-size:11px;color:var(--mute);min-height:50px;align-content:center;gap:2px}
+nav .on{color:var(--blue2)}
+nav .go span{width:54px;height:54px;border-radius:50%;background:var(--blue);color:#000;display:grid;place-items:center;margin-top:-26px}
+#rest{position:fixed;z-index:4;bottom:16px;left:50%;transform:translateX(-50%);width:min(92%,440px);background:#12264d;border:1px solid var(--blue);border-radius:16px;padding:12px 16px}
+[hidden]{display:none!important}
+#rest b{font-size:26px;font-variant-numeric:tabular-nums}
+#rest button{min-height:44px;padding:0 12px;color:var(--blue2);font-weight:600}
+ul{padding-inline-start:20px;margin:6px 0}
+.tag{background:#3b2f0d;color:var(--gold);border-radius:7px;padding:3px 8px;font-size:12px}
+.en{display:block;color:var(--mute);font-size:13px;text-align:right}
+.gthumb{width:52px;height:52px;border-radius:10px;background:#0c0e11;flex:none;padding:4px}
+.media{display:grid;grid-template-columns:3fr 2fr;gap:8px}.media figure{margin:0;min-width:0}.media .demo{height:200px}
+figcaption{text-align:center;font-size:13px;padding-top:6px}figcaption .en{text-align:center;font-size:12px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="rest" hidden><div class="row"><div class="grow"><p class="mute">راحة</p><b id="clock"></b></div><button data-act="more">+30 ث</button><button data-act="skip">تخطّي</button></div></div>
+<nav id="nav" aria-label="التنقل"></nav>
+<script>
+// الحركات مرسومة بالكود: حوض، زاوية الجذع، يد، قدم. ks/es اتجاه ثني الركبة والكوع
+const S={h:[100,82],a:90,f:[100,144]};
+const st=(x,y)=>({...S,w:[x,y]});
+const E={
+squat:{n:'سكوات بالدمبل',m:'الأفخاذ',hl:'thigh',eq:'db',rel:1,A:{...S,w:[14,14]},B:{h:[78,116],a:62,w:[14,14],f:[100,144]},how:['امسك الدمبل عند صدرك وقدماك بعرض الكتف','انزل كأنك تجلس على كرسي','ادفع الأرض وارجع للوقوف'],bad:'رفع الكعب أو دخول الركبتين للداخل',alt:'legpress'},
+legpress:{n:'ضغط الأرجل بالجهاز',m:'الأفخاذ',hl:'thigh',eq:'plate',A:{h:[70,120],a:130,w:[74,122],f:[124,86]},B:{h:[70,120],a:130,w:[74,122],f:[102,100]},how:['ثبّت ظهرك على المقعد','انزل بالوزن بهدوء','ادفع بدون قفل الركبتين'],bad:'ارتفاع أسفل الظهر عن المقعد',alt:'squat'},
+rdl:{n:'رفعة رومانية',m:'الأفخاذ',hl:'thigh',eq:'db',A:st(106,85),B:{h:[80,88],a:20,w:[118,120],f:[100,144]},how:['اثنِ ركبتيك قليلًا','ادفع حوضك للخلف والوزن قريب من رجلك','ارجع للوقوف بشد المؤخرة'],bad:'تقوّس الظهر',alt:'bridge'},
+bridge:{n:'جسر المؤخرة',m:'المؤخرة',hl:'hip',A:{h:[99,138],a:180,w:[95,143],f:[130,144]},B:{h:[96,118],a:207,w:[95,143],f:[130,144]},how:['استلقِ واثنِ ركبتيك','ارفع حوضك وشد المؤخرة','انزل ببطء'],bad:'المبالغة في تقويس أسفل الظهر',alt:'rdl'},
+calf:{n:'رفع السمانة',m:'السمانة',hl:'shin',A:{...st(102,84),toe:[112,147]},B:{h:[104,74],a:90,w:[106,76],f:[104,136],toe:[112,147]},how:['قف مستقيمًا','ارتفع على أطراف قدميك','انزل ببطء'],bad:'الارتداد السريع',alt:'legpress'},
+bench:{n:'ضغط الصدر بالدمبل',m:'الصدر',hl:'torso',eq:'db',bench:1,A:{h:[120,100],a:180,w:[76,53],f:[150,144]},B:{h:[120,100],a:180,w:[82,84],f:[150,144]},how:['ثبّت قدميك وكتفيك','انزل بالدمبل لجانب الصدر','ادفع للأعلى'],bad:'فتح الكوعين بزاوية 90 درجة',alt:'pushup'},
+pushup:{n:'تمرين الضغط',m:'الصدر',hl:'torso',A:{h:[90,114],a:22,w:[133,144],f:[30,140]},B:{h:[92,128],a:8,w:[133,144],f:[30,140]},how:['جسمك خط مستقيم','انزل بصدرك قريبًا من الأرض','ادفع للأعلى'],bad:'نزول الحوض',alt:'bench'},
+row:{n:'تجديف بالدمبل',m:'الظهر',hl:'torso',eq:'db',A:{h:[85,88],a:25,w:[125,117],f:[100,144]},B:{h:[85,88],a:25,w:[108,84],f:[100,144]},how:['مِل بجذعك وظهرك مستقيم','اسحب الوزن نحو خصرك','انزل بتحكم'],bad:'استخدام الزخم ورفع الجذع',alt:'pulldown'},
+pulldown:{n:'سحب علوي',m:'الظهر',hl:'torso',eq:'cable',seat:1,top:[99,-18],A:{h:[90,110],a:90,w:[98,20],f:[118,144]},B:{h:[90,110],a:95,w:[102,56],f:[118,144]},how:['ثبّت فخذيك تحت المسند','اسحب البار لأعلى صدرك','ارجع ببطء'],bad:'السحب خلف الرقبة',alt:'row'},
+ohp:{n:'ضغط الأكتاف',m:'الأكتاف',hl:'shoulder',eq:'db',A:st(114,30),B:st(102,-9),how:['ابدأ والوزن عند كتفيك','ادفع للأعلى وشد بطنك','انزل بتحكم'],bad:'تقويس أسفل الظهر',alt:'pushup'},
+curl:{n:'ثني البايسبس',m:'الذراعين',hl:'arm',eq:'db',A:st(103,85),B:st(114,46),how:['ثبّت كوعيك بجانب جسمك','ارفع الوزن','انزل ببطء'],bad:'تأرجح الجسم',alt:'row'},
+push:{n:'ترايسبس بالكيبل',m:'الذراعين',hl:'arm',eq:'cable',top:[130,-18],A:st(122,58),B:st(106,85),how:['ثبّت كوعيك','ادفع للأسفل حتى تستقيم ذراعك','ارجع بتحكم'],bad:'تحريك الكوعين للأمام',alt:'pushup'}
+};
+// الاسم الإنجليزي، العضلة الأساسية، المساعدة، الجهاز
+const X={
+squat:['Dumbbell Goblet Squat','الفخذ الأمامي','المؤخرة، البطن','db'],
+legpress:['Leg Press','الفخذ الأمامي','المؤخرة، الفخذ الخلفي','press'],
+rdl:['Dumbbell Romanian Deadlift','الفخذ الخلفي','المؤخرة، أسفل الظهر','db'],
+bridge:['Glute Bridge','المؤخرة','الفخذ الخلفي، البطن','mat'],
+calf:['Standing Calf Raise','السمانة','','none'],
+bench:['Dumbbell Bench Press','الصدر','الترايسبس، الكتف الأمامي','bench'],
+pushup:['Push-Up','الصدر','الترايسبس، الكتف الأمامي، البطن','mat'],
+row:['Dumbbell Bent-Over Row','الظهر','البايسبس، الكتف الخلفي','db'],
+pulldown:['Lat Pulldown','الظهر (المجنص)','البايسبس','lat'],
+ohp:['Dumbbell Shoulder Press','الكتف الأمامي','الترايسبس، الكتف الجانبي','db'],
+curl:['Dumbbell Biceps Curl','البايسبس','الساعد','db'],
+push:['Cable Triceps Pushdown','الترايسبس','','cable']};
+for(const k in X)[E[k].en,E[k].t,E[k].t2,E[k].gear]=X[k];
+const DB='<path d="M38 60H82" stroke="#aab1bc" stroke-width="7"/><path d="M34 42V78M86 42V78" stroke="#59616d" stroke-width="13"/><path d="M20 49V71M100 49V71" stroke="#59616d" stroke-width="10"/>';
+const stack='<path d="M84 52H106M84 62H106M84 72H106M84 82H106M84 92H106" stroke="#59616d" stroke-width="7" stroke-linecap="butt"/><path d="M78 108V12H112V108M70 110H116" stroke="#aab1bc" stroke-width="5"/><path d="M95 14V48" stroke="#818997" stroke-width="2"/>';
+const GEAR={
+db:['دمبل','Dumbbell',DB],
+bench:['دمبل وبنش مستوٍ','Dumbbells & Flat Bench','<g transform="translate(30 -6) scale(.5)">'+DB+'</g><path d="M16 68H104" stroke="#2f7bff" stroke-width="13"/><path d="M30 77V106M90 77V106M20 108H40M80 108H100" stroke="#aab1bc" stroke-width="6"/>'],
+mat:['سجادة تمرين','Exercise Mat','<path d="M12 88L34 54H108L86 88Z" fill="#2f7bff" stroke="#6ba5ff" stroke-width="3"/><path d="M12 94H86L108 60" stroke="#59616d" stroke-width="5"/>'],
+none:['بدون جهاز','Bodyweight','<circle cx="60" cy="25" r="11" fill="#aab1bc"/><path d="M60 44V72M60 47L38 66M60 47L82 66M60 72L46 104M60 72L74 104" stroke="#aab1bc" stroke-width="9"/>'],
+lat:['جهاز السحب العلوي','Lat Pulldown Machine',stack+'<path d="M95 12H34V26" stroke="#818997" stroke-width="3"/><path d="M10 34L20 27H48L58 34" stroke="#aab1bc" stroke-width="5"/><path d="M22 82H50" stroke="#2f7bff" stroke-width="11"/><path d="M36 88V108M24 110H78M58 66H78" stroke="#aab1bc" stroke-width="5"/><path d="M50 66H60" stroke="#2f7bff" stroke-width="12"/>'],
+cable:['جهاز الكيبل','Cable Machine',stack+'<path d="M95 12H36V48" stroke="#818997" stroke-width="3"/><path d="M36 48L22 62M36 48L50 62" stroke="#2f7bff" stroke-width="6"/>'],
+press:['جهاز ضغط الأرجل','Leg Press Machine','<path d="M14 48L34 86H58" stroke="#2f7bff" stroke-width="12"/><path d="M12 108H108M34 92V108M50 106L106 44" stroke="#aab1bc" stroke-width="5"/><path d="M66 40L98 72" stroke="#aab1bc" stroke-width="9"/><circle cx="96" cy="42" r="15" fill="#59616d" stroke="#aab1bc" stroke-width="3"/>']};
+const gear=(k,c)=>{const g=GEAR[E[k].gear];return `<svg class="${c}" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${g[0]}">${g[2]}</svg>`};
+const names=k=>`<b>${E[k].n}</b><span class="en" dir="ltr">${E[k].en}</span><span class="mute">يستهدف: ${E[k].t}</span>`;
+const W={
+A:{n:'جسم كامل أ',x:['squat','bench','row','bridge']},B:{n:'جسم كامل ب',x:['legpress','pulldown','ohp','rdl']},
+U:{n:'علوي',x:['bench','row','ohp','pulldown','curl']},L:{n:'سفلي',x:['squat','rdl','legpress','calf']},
+P:{n:'دفع',x:['bench','ohp','pushup','push']},Q:{n:'سحب',x:['pulldown','row','curl']},G:{n:'أرجل',x:['squat','rdl','bridge','calf']}};
+const P={full:{n:'جسم كامل',d:{0:'A',2:'B',4:'A'}},ul:{n:'علوي / سفلي',d:{0:'U',1:'L',3:'U',4:'L'}},ppl:{n:'دفع سحب أرجل',d:{0:'P',2:'Q',4:'G'}}};
+const last={squat:16,legpress:60,rdl:20,bench:14,row:16,pulldown:35,ohp:10,curl:8,push:15};
+const D=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const I={home:'<path d="M3 11 12 4l9 7v9H3z"/>',plan:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',go:'<path d="m8 5 11 7-11 7z"/>',stats:'<path d="M5 20v-7M12 20V4M19 20v-11"/>',ex:'<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+const today=new Date(),dow=today.getDay();
+let view='home',prog='full',filter='الكل',q='',cur=null,ses=null,doneToday=false,count=12,left=0,tick,back='ex',weight=78.4,summary=null;
+const $=s=>document.querySelector(s);
+const nextDay=()=>{for(let i=doneToday?1:0;i<8;i++){const d=(dow+i)%7;if(P[prog].d[d])return{d,i,w:P[prog].d[d]}}};
+const demo=(k,c)=>`<svg class="${c}" data-ex="${k}" viewBox="0 -20 200 175" role="img" aria-label="حركة ${E[k].n}"></svg>`;
+const exRow=k=>`<button class="card row" data-act="detail" data-k="${k}">${demo(k,'thumb')}<span class="grow">${names(k)}</span>${gear(k,'gthumb')}</button>`;
+const head=(t,s,x='')=>`<header><div><h1>${t}</h1><p class="mute">${s}</p></div>${x}</header>`;
+function chart(v,unit){const lo=Math.min(...v),hi=Math.max(...v),pt=v.map((y,i)=>[10+i*300/(v.length-1),90-(y-lo)/(hi-lo||1)*70]),e=pt.at(-1);
+return `<svg viewBox="0 0 320 110" width="100%" role="img" aria-label="من ${v[0]} إلى ${v.at(-1)} ${unit}"><path d="M10 90H310M10 20H310" stroke="#30343b"/><polyline points="${pt.join(' ')}" fill="none" stroke="#2f7bff" stroke-width="3" stroke-linejoin="round"/><circle cx="${e[0]}" cy="${e[1]}" r="5" fill="#6ba5ff"/></svg><div class="row mute" dir="ltr"><span class="grow">${v[0]}</span><span>${v.at(-1)}</span></div>`}
+function body(backSide){const on='#2f7bff',mid='#1d4a94',o='#343941',e=(x,y,a,b,c)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"/><ellipse cx="${100-x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"/>`;
+return `<svg viewBox="0 0 100 200" height="190" role="img" aria-label="${backSide?'الخلف':'الأمام'}"><circle cx="50" cy="14" r="10" fill="${o}"/><rect x="45" y="22" width="10" height="11" fill="${o}"/><path d="M33 36H67L61 92H39Z" fill="${o}"/>${e(28,42,8,9,mid)}${e(23,62,5,13,mid)}${e(19,88,4,14,o)}${backSide?e(42,56,8,17,on)+e(42,97,9,9,mid)+e(40,126,8,21,mid):e(41,47,9,9,on)+e(46,70,4,14,o)+e(40,119,9,27,on)}${e(39,168,6,20,o)}</svg>`}
+const V={
+home(){const n=nextDay(),w=W[n.w];return head('ثقل',today.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long'}),`<button class="ic" data-go="me" aria-label="حسابي">${svg('user')}</button>`)+
+`<section class="card week">${D.map((d,i)=>{const t=new Date(today);t.setDate(t.getDate()-dow+i);const p=P[prog].d[i];return `<div class="${i==dow?'now ':''}${p?(i<dow||i==dow&&doneToday?'done':'plan'):''}"><small>${d.replace('ال','')}</small><b>${t.getDate()}</b><i></i></div>`}).join('')}</section>
+<section class="card"><p class="mute">${doneToday?'خلّصت تمرين اليوم. الجاي '+D[n.d]:n.i?'اليوم راحة. الجاي '+D[n.d]:'تمرين اليوم'}</p><p class="big">${w.n}</p><p class="mute">${w.x.length} تمارين · حوالي ${w.x.length*10} دقيقة</p><br><button class="btn" data-go="go">${n.i?'ابدأه الآن':'ابدأ التمرين'}</button></section>
+<section class="card"><div class="row"><div class="grow"><p class="mute">وزن الجسم</p><p class="big">${weight} <span class="mute">كجم</span></p></div><button class="blue" style="min-height:44px" data-act="weigh">+ سجّل</button></div>${chart([82.3,81.6,81.9,80.8,80.4,79.5,79,weight],'كجم')}</section>
+<section class="card row"><span class="ic blue">${svg('stats')}</span><div><b>4 أسابيع التزام متواصل</b><p class="mute">${count} تمرينًا حتى الآن</p></div></section>`},
+plan(){return head('جدولي','اختر الجدول المناسب لأيامك')+`<div class="seg">${Object.entries(P).map(([k,p])=>`<button data-act="prog" data-k="${k}" class="${k==prog?'on':''}">${p.n}</button>`).join('')}</div>`+
+D.map((d,i)=>{const w=W[P[prog].d[i]];return `<section class="card row"><span style="width:62px" class="${i==dow?'blue':'mute'}">${d}</span><div class="grow"><b>${w?w.n:'راحة'}</b>${w?`<p class="mute">${w.x.map(k=>E[k].n).join('، ')}</p>`:''}</div></section>`}).join('')},
+go(){if(!ses){const n=nextDay();ses={n:W[n.w].n,x:W[n.w].x.map(k=>({k,s:[0,1,2].map(()=>({w:last[k]||0,r:10,d:false}))}))}}
+return head(ses.n,'اضغط ✓ بعد كل مجموعة',`<button class="ic" data-act="quit" aria-label="إلغاء التمرين">✕</button>`)+ses.x.map((x,i)=>`<section class="card"><button class="row" data-act="detail" data-k="${x.k}">${demo(x.k,'thumb')}<span class="grow">${names(x.k)}</span>${gear(x.k,'gthumb')}</button><div class="set mute"><span>#</span><span>السابق</span><span>كجم</span><span>عدات</span><span></span></div>${x.s.map((s,j)=>`<div class="set ${s.d?'done':''}"><span>${j+1}</span><span class="mute" dir="ltr">${last[x.k]?last[x.k]+' × 10':'10'}</span><input type="number" min="0" step="0.5" inputmode="decimal" aria-label="الوزن" data-i="${i}" data-j="${j}" data-f="w" value="${s.w}"><input type="number" min="0" inputmode="numeric" aria-label="العدات" data-i="${i}" data-j="${j}" data-f="r" value="${s.r}"><button class="chk" data-act="set" data-i="${i}" data-j="${j}" aria-label="إنهاء المجموعة" aria-pressed="${s.d}">✓</button></div>`).join('')}</section>`).join('')+'<button class="btn" data-act="finish">أنهِ التمرين</button>'},
+sum(){return head('كفو، خلّصت',summary.n)+`<section class="card stats"><div><span class="mute">المجموعات</span><b>${summary.s}</b></div><div><span class="mute">الوزن المرفوع</span><b>${summary.v}</b></div><div><span class="mute">أرقام جديدة</span><b style="color:var(--gold)">${summary.p}</b></div></section><button class="btn" data-go="home">الرئيسية</button>`},
+stats(){return head('تقدمي','آخر 30 يوم')+`<section class="card stats"><div><span class="mute">التمارين</span><b>${count}</b></div><div><span class="mute">الساعات</span><b>9</b></div><div><span class="mute">الوزن</span><b dir="ltr" style="text-align:right">-1.2</b></div></section><section class="card"><div class="row"><b class="grow">سكوات بالدمبل</b><span class="tag">رقم قياسي 16 كجم</span></div>${chart([8,8,10,12,12,14,16],'كجم')}</section><section class="card"><b>العضلات هذا الأسبوع</b><div style="display:flex;justify-content:space-around">${body(0)}${body(1)}</div>${[['الأفخاذ',9],['الصدر',8],['الظهر',8],['الأكتاف',5],['الذراعين',4]].map(([n,v])=>`<div class="row" style="margin-top:10px"><span style="width:70px">${n}</span><div class="bar grow"><i style="width:${v*10}%"></i></div><span class="mute">${v} مجموعات</span></div>`).join('')}</section>`},
+ex(){const l=Object.keys(E).filter(k=>(filter=='الكل'||E[k].m==filter)&&(E[k].n+' '+E[k].en).toLowerCase().includes(q.trim().toLowerCase()));return head('التمارين',Object.keys(E).length+' تمرينًا في النموذج')+`<input class="search" id="q" aria-label="ابحث عن تمرين" placeholder="ابحث بالعربي أو الإنجليزي" value="${q.replace(/[&"<]/g,'')}"><div class="chips">${['الكل',...new Set(Object.values(E).map(e=>e.m))].map(m=>`<button data-act="filter" data-k="${m}" class="${m==filter?'on':''}">${m}</button>`).join('')}</div>${l.map(exRow).join('')||'<p class="card">ما لقينا تمرينًا بهذا الاسم. جرّب اسم ثاني أو اختر «الكل».</p>'}`},
+detail(){const e=E[cur];const g=GEAR[e.gear];return head(e.n,`<span class="en" dir="ltr">${e.en}</span>`,'<button class="ic" data-act="back" aria-label="رجوع">✕</button>')+`<div class="media"><figure>${demo(cur,'demo')}<figcaption>الحركة</figcaption></figure><figure>${gear(cur,'demo')}<figcaption>${g[0]}<span class="en" dir="ltr">${g[1]}</span></figcaption></figure></div><a class="btn ghost yt" target="_blank" rel="noopener" href="${e.yt||'https://www.youtube.com/results?search_query='+encodeURIComponent(e.en+' exercise proper form')}"><span aria-hidden="true">▶</span> شوف طريقة التمرين على يوتيوب</a><h2>وش يستهدف</h2><section class="card"><p><span class="mute">العضلة الأساسية: </span><b class="blue">${e.t}</b></p>${e.t2?`<p><span class="mute">العضلات المساعدة: </span>${e.t2}</p>`:''}</section><h2>طريقة الأداء</h2><section class="card"><ul>${e.how.map(x=>`<li>${x}</li>`).join('')}</ul></section><h2>خطأ شائع</h2><section class="card">${e.bad}</section><h2>البديل</h2>${exRow(e.alt)}`},
+me(){return head('حسابي','نموذج ببيانات تجريبية','<button class="ic" data-go="home" aria-label="رجوع">✕</button>')+`<section class="card"><b>تجربة مجانية ليوم واحد</b><p class="mute">بعدها تختار اشتراكك</p></section><section class="card row"><b class="grow">شهري</b><span>19 ريال</span></section><section class="card row"><b class="grow">سنوي</b><span>149 ريال</span></section><p class="mute">الدفع غير مفعّل في النموذج.</p><h2>تنبيه صحي</h2><section class="card">المحتوى للتوعية العامة ولا يغني عن استشارة الطبيب. إذا عندك إصابة أو مرض أو حمل، استشر طبيبك قبل البدء. أوقف التمرين إذا حسيت بألم أو دوخة.</section>`}};
+function render(keep){$('#app').innerHTML=V[view]();$('#nav').hidden=view=='go'||view=='detail'&&back=='go';
+$('#nav').innerHTML=[['home','الرئيسية'],['plan','جدولي'],['go','ابدأ'],['stats','تقدمي'],['ex','التمارين']].map(([k,n])=>`<button data-go="${k}" class="${k=='go'?'go':''} ${k==view?'on':''}" ${k==view?'aria-current="page"':''}>${k=='go'?`<span>${svg(k)}</span>`:svg(k)}${n}</button>`).join('');
+if(!keep)scrollTo(0,0);draw(performance.now())}
+function ik(a,t,l,s){let x=t[0]-a[0],y=t[1]-a[1],d=Math.hypot(x,y)||1;const u=[x/d,y/d];d=Math.min(d,2*l-.1);const h=Math.sqrt(l*l-d*d/4);return[[a[0]+u[0]*d/2-u[1]*h*s,a[1]+u[1]*d/2+u[0]*h*s],[a[0]+u[0]*d,a[1]+u[1]*d]]}
+function figure(e,t){const L=(a,b)=>a.map((v,i)=>v+(b[i]-v)*t),{A,B}=e,h=L(A.h,B.h),r=(A.a+(B.a-A.a)*t)*Math.PI/180,c=Math.cos(r),s=-Math.sin(r),sh=[h[0]+44*c,h[1]+44*s];
+let w=L(A.w,B.w);if(e.rel)w=[sh[0]+w[0],sh[1]+w[1]];const f=L(A.f,B.f),[k,an]=ik(h,f,32,-1),[el,ha]=ik(sh,w,24,1),toe=A.toe||(e.eq=='plate'?[an[0]-5,an[1]-11]:[an[0]+11,an[1]+3]);
+const g='#c3c9d2',ln=(a,b,n,W)=>`<path d="M${a}L${b}" stroke="${e.hl==n?'#2f7bff':g}" stroke-width="${W}"/>`,dot=(p,R,n)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${R}" fill="${e.hl==n?'#2f7bff':g}"/>`;
+return `<g stroke-linecap="round"><path d="M10 150H190" stroke="#30343b" stroke-width="3"/>${e.bench?'<path d="M55 113H130M66 113V148M120 113V148" stroke="#59616d" stroke-width="6"/>':''}${e.seat?'<path d="M76 122H104M90 122V148" stroke="#59616d" stroke-width="6"/>':''}${e.eq=='plate'?`<path d="M36 100L58 130H80" fill="none" stroke="#59616d" stroke-width="6"/><path d="M${an[0]-5} ${an[1]-22}L${an[0]+16} ${an[1]+15}" stroke="#59616d" stroke-width="7"/>`:''}${e.eq=='cable'?`<path d="M${e.top}L${ha}" stroke="#818997" stroke-width="2"/>`:''}${ln(h,k,'thigh',13)}${ln(k,an,'shin',10)}${ln(an,toe,'',7)}${ln(h,sh,'torso',18)}${dot(h,9,'hip')}${dot([sh[0]+19*c,sh[1]+19*s],9.5,'')}${dot(sh,9,'shoulder')}<path d="M${sh}L${el}L${ha}" fill="none" stroke="#0c0e11" stroke-width="13" stroke-linejoin="round"/>${ln(sh,el,'arm',9)}${ln(el,ha,'',8)}${e.eq=='db'?`<circle cx="${ha[0]}" cy="${ha[1]}" r="9" fill="#59616d" stroke="#aab1bc" stroke-width="2"/>`:e.eq=='cable'?dot(ha,5,''):''}</g>`}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(t){const p=still?.5:(1-Math.cos(t/1300*Math.PI))/2;document.querySelectorAll('[data-ex]').forEach(s=>{const r=s.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)s.innerHTML=figure(E[s.dataset.ex],p)})}
+if(still)addEventListener('scroll',()=>draw(0));else(function loop(t){draw(t);requestAnimationFrame(loop)})(0);
+function stop(){clearInterval(tick);$('#rest').hidden=true}
+let end=0;const show=()=>{left=Math.ceil((end-Date.now())/1000);if(left<=0){stop();navigator.vibrate?.(200)}$('#clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};
+function rest(){clearInterval(tick);end=Date.now()+90000;$('#rest').hidden=false;show();tick=setInterval(show,250)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const{go,act,k,i,j}=b.dataset;
+if(go){view=go;return render()}
+if(act=='prog'){prog=k;ses=null;render(1)}
+if(act=='filter'){filter=k;render(1)}
+if(act=='detail'){if(view!='detail')back=view;cur=k;view='detail';render()}
+if(act=='back'){view=back;render()}
+if(act=='set'){const s=ses.x[i].s[j];s.d=!s.d;s.d?rest():stop();render(1)}
+if(act=='more'){end+=30000;show()}
+if(act=='skip')stop();
+if(act=='quit'&&confirm('تلغي التمرين؟ المجموعات المسجلة بتنحذف.')){ses=null;stop();view='home';render()}
+if(act=='weigh'){const v=parseFloat(prompt('وزنك اليوم بالكيلو',weight));if(v>=25&&v<=350){weight=v;render(1)}}
+if(act=='finish'){let s=0,v=0,p=0;ses.x.forEach(x=>{const d=x.s.filter(y=>y.d);s+=d.length;d.forEach(y=>v+=y.w*y.r);const m=Math.max(0,...d.map(y=>y.w));if(m>(last[x.k]||0))p++;if(m)last[x.k]=m});
+if(!s)return alert('سجّل مجموعة واحدة على الأقل قبل الإنهاء.');summary={n:ses.n,s,v:v+' كجم',p};count++;doneToday=true;ses=null;stop();view='sum';render()}});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.f)ses.x[d.i].s[d.j][d.f]=Math.max(0,+e.target.value||0);if(e.target.id=='q'&&!e.isComposing){q=e.target.value;render(1);const n=$('#q');n.focus();n.setSelectionRange(q.length,q.length)}});
+render();
+</script>
+</body>
+</html>
